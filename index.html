@@ -2843,8 +2843,8 @@ function tick(now) {
     requestAnimationFrame(tick);
     return;
   }
-  let dt = min(0.25, (now - last) / 1e3);
-  last = now;
+  let dt = clamp((now - last) / 1e3, 0, 0.25);
+  last = max(last, now);
   t += dt;
   if (!view || view.out) {
     travel = clamp(travel + (sky ? 1 : -1) * dt / 0.98);

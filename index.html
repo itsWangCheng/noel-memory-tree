@@ -498,6 +498,150 @@ textarea {
     font-size: 13px;
   }
 }
+#skyMode {
+  position: fixed;
+  right: 3.6%;
+  bottom: calc(4% + 59px);
+  color: #ffe1a2;
+}
+#skyMode svg {
+  width: 21px;
+  height: 21px;
+}
+.space aside,
+.space #tip {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+aside,
+#tip {
+  transition: opacity .35s;
+}
+#skyTitle {
+  position: fixed;
+  top: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  letter-spacing: 6px;
+  font: 22px "SimSun", serif;
+  pointer-events: none;
+  white-space: nowrap;
+}
+#skyTitle small {
+  display: block;
+  letter-spacing: 4px;
+  font: 11px Georgia;
+  margin-top: 7px;
+  color: #e2c389;
+}
+#tipSky {
+  position: fixed;
+  bottom: 5.3%;
+  left: 50%;
+  transform: translateX(-50%);
+  letter-spacing: 1px;
+  color: #ffe9be;
+  font-size: 13px;
+  white-space: nowrap;
+}
+#starHit {
+  position: fixed;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: none;
+}
+#starHit:hover {
+  box-shadow: 0 0 24px #ffcf6e77;
+}
+#skyMode:hover {
+  color: #fff5c8;
+}
+#ui:not(.space) #tipSky,
+#ui:not(.space) #skyTitle,
+.space #starHit {
+  display: none;
+}
+@media (max-width:1150px) {
+  #tipSky {
+    display: none;
+  }
+}
+@media (max-width:850px), (max-aspect-ratio:11/10) {
+  #skyMode {
+    top: auto;
+    bottom: 17%;
+    right: 4%;
+    padding: 0 10px;
+    height: 36px;
+    font-size: 12px;
+  }
+  .space #skyMode {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    bottom: 9%;
+  }
+  #skyTitle {
+    top: 10%;
+    font-size: 19px;
+  }
+  #skyTitle small {
+    font-size: 9px;
+  }
+}
+@media (max-height:560px) {
+  #skyMode {
+    bottom: 14%;
+    height: 34px;
+  }
+  #skyTitle {
+    display: none;
+  }
+}
+@media (max-width:720px) and (min-height:560px) {
+  #ui:not(.space) #skyMode {
+    bottom: auto;
+    top: 17%;
+    right: auto;
+    left: 4%;
+    font-size: 11px;
+    height: 30px;
+    gap: 4px;
+    padding: 0 8px;
+  }
+}
+@media (min-aspect-ratio:11/10) and (min-width:851px) and (max-width:1050px) {
+  #skyTitle {
+    left: 46%;
+    font-size: 16px;
+  }
+  #skyTitle small {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+}
+@media (max-width:850px) and (min-aspect-ratio:11/10) {
+  #skyTitle {
+    display: none;
+  }
+}
+@media (max-width:380px) {
+  footer {
+    gap: 4px;
+  }
+  footer .row {
+    gap: 4px;
+  }
+  #next {
+    padding: 0 5px;
+    font-size: 11px;
+  }
+  #save {
+    padding: 0 9px;
+  }
+}
 </style></head><body>
 <canvas id="scene" aria-label="圣诞树，拖动旋转，点击礼物"></canvas><div id="shade"></div><canvas id="snow"></canvas>
 <div id="ui">
@@ -507,6 +651,10 @@ textarea {
 <div id="words"></div><div class="row" id="actions"><button id="pics" class="primary">导入照片</button><button id="folder" class="glass">选择文件夹</button></div>
 <div id="status"></div></aside>
 <footer><div class="row"><button id="next" class="glass"><b id="verb">拆一份礼物</b><em id="count"></em></button><button id="pages" class="glass" hidden title="切换圣诞树"></button><button id="reset" class="round" title="重新包装"></button></div><button class="glass" id="save"><span>保存礼物</span></button></footer>
+<button id="starHit" aria-label="点击树顶星星进入星海" title="点亮照片星海"></button>
+<button id="skyMode" class="glass"><span id="switchTxt">照片星海</span></button>
+<div id="skyTitle">✧　拾光星海　✧<small>CONSTELLATION OF MEMORIES</small></div>
+<div id="tipSky">拖动星空旋转　·　点击礼物或照片</div>
 <div id="tip" class="row">拖动旋转　·　滚轮缩放　·　点击礼物拆开</div>
 </div>
 <input id="files" type="file" multiple accept="image/*" hidden><input id="dirs" type="file" webkitdirectory multiple hidden>
@@ -911,7 +1059,7 @@ for (let tier = 0; tier < 22; tier++) {
   for (let j = 0; j < 10 + tier * 1.8; j++) foliage.push({ a: j * T / (10 + tier * 1.8) + tier * 2.4, y: y + rand(-0.018, 0.018), r: radius(y) * rand(0.7, 1.04), c: pick(firs), s: (0.074 + y * 0.209) * rand(0.8, 1.12), rot: rand(-0.36, 0.36) });
 }
 for (let j = 0; j < 520; j++) {
-  let y = sqrt(rand(4e-3, 0.99));
+  let y = sqrt(rand(4e-3, 0.922));
   orn.push({ a: rand(0, T), y, r: radius(y) * rand(0.8, 1.11), s: rand(9e-3, 0.039), c: j % 3 ? null : pick([bulbs[0], bulbs[0], bulbs[1], bulbs[1], bulbs[2], bulbs[3]]) });
 }
 for (let i = 0; i < 1280; i++) {
@@ -925,7 +1073,7 @@ function proj(a, y, r) {
   let z = cos(a) * r, k = 1 / (1 - 0.32 * z);
   return { x: cx + sin(a) * r * U * zoom * k, y: cy + U * (0.5 + ((y - 0.5) * k - 0.059 * z) * zoom), z, k };
 }
-function scene() {
+function tree() {
   let g = ctx, L = U * zoom;
   g.drawImage(bg, 0, 0, w, h);
   if (opened) {
@@ -946,12 +1094,30 @@ function scene() {
     paint(g, i % 12 ? lamp : flare, cx + k * sin(v), cy + U * 0.5 + L * 0.532 + k * 0.102 * cos(v), L * (i % 12 ? 0.021 : 0.067));
   }
   g.globalAlpha = 1;
-  for (let i = 0; i < 15; i++) {
+  g.save();
+  g.translate(cx, cy + U * 0.5 + L * 0.46);
+  g.scale(L, L);
+  g.fillStyle = grad(g, -0.04, 0, 0.04, 0, "#0a1116", "#452220", "#623a22", "#0b0f17");
+  g.fillRect(-0.04, -0.14, 0.08, 0.215);
+  g.fillStyle = grad(g, -0.115, 0, 0.115, 0, "#180f1e", "#781e23", "#ac4940", "#541827", "#170f18");
+  g.beginPath();
+  g.moveTo(-0.119, 4e-3);
+  g.lineTo(0.119, 4e-3);
+  g.lineTo(0.098, 0.084);
+  g.lineTo(-0.098, 0.084);
+  g.closePath();
+  g.fill();
+  g.fillStyle = grad(g, -0.12, 0, 0.12, 0, "#85431e", "#ffd181", "#fff5ba", "#c87e3a", "#743912");
+  g.fillRect(-0.123, 0, 0.246, 9e-3);
+  g.fillRect(-0.099, 0.075, 0.198, 6e-3);
+  for (let k = -2; k <= 2; k++) jewel(g, k * 0.038, 0.045, 9e-3);
+  g.restore();
+  for (let i = 0; i < 14; i++) {
     let y = i / 15;
     let b = proj(0, y, 0);
-    dot(g, cx, b.y + L * 0.055, L * radius(y) * 0.97, "#031819", L * (0.07 + y * 0.033));
+    dot(g, cx, b.y + L * 0.055, L * radius(y) * 0.97, "#031819", L * (0.049 + y * 0.018));
   }
-  for (let f of foliage) {
+  if (!pine3D?.(g, L)) for (let f of foliage) {
     let a = f.a + angle, b = proj(a, f.y, f.r);
     if (b.z < -0.13 * f.r) continue;
     g.save();
@@ -960,13 +1126,14 @@ function scene() {
     paint(g, f.c, 0, 0, L * f.s * b.k);
     g.restore();
   }
+  pearls(g, L);
   for (let [j, f] of orn.entries()) {
     let b = proj(f.a + angle, f.y, f.r);
     if (b.z < -0.03 * f.r) continue;
     if (f.c) paint(g, f.c, b.x, b.y, L * f.s * b.k);
     else {
       g.globalAlpha = 0.63 + 0.36 * sin(j + t * 2);
-      paint(g, lamp, b.x, b.y, L * f.s * 2.7);
+      paint(g, lamp, b.x, b.y, L * f.s * 3.2);
     }
     g.globalAlpha = 1;
   }
@@ -1009,11 +1176,462 @@ function scene() {
   g.rotate(t * 0.2);
   paint(g, flare, -0.012 * L, 0, L * 0.16);
   g.restore();
-  drawGifts(g, L);
+}
+function evergreen() {
+  const target = canvas(2), gl = target.getContext("webgl2", { alpha: true, antialias: true, premultipliedAlpha: true });
+  if (!gl) return null;
+  function shader(type, source) {
+    const obj = gl.createShader(type);
+    gl.shaderSource(obj, source);
+    gl.compileShader(obj);
+    if (!gl.getShaderParameter(obj, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(obj));
+    return obj;
+  }
+  const program = gl.createProgram();
+  gl.attachShader(program, shader(gl.VERTEX_SHADER, `#version 300 es
+layout(location=0) in vec3 pos;
+layout(location=1) in vec3 tint;
+uniform vec2 turn;
+uniform float time;
+out vec3 shade;
+void main(){
+ float x=pos.x*turn.x+pos.z*turn.y;
+ float z=pos.z*turn.x-pos.x*turn.y;
+ float k=1./(1.-.32*z);
+ float y=(pos.y-.5)*k-.059*z;
+ float rim=pow(clamp(abs(x)/(.07+pos.y*.39),0.,1.),3.);
+ float sky=clamp(.35-x,0.,1.);
+ float a=atan(pos.x,pos.z);
+ float thread=cos(a-34.62*pos.y-.9);
+ float lamp=pow(max(0.,thread),6.)*(.7+.3*sin(time*2.+pos.y*102.));
+ shade=tint*(.83+sky*.47+rim*.6)+tint.g*vec3(.25,.18,.06)*lamp+vec3(.018,.045,.064)*rim;
+ gl_Position=vec4(1.66*x*k,-1.66*y,-z,1.);
+}`));
+  gl.attachShader(program, shader(gl.FRAGMENT_SHADER, `#version 300 es
+precision mediump float;
+in vec3 shade;
+out vec4 color;
+void main(){color=vec4(shade,1.);}
+`));
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
+  gl.useProgram(program);
+  const turn = gl.getUniformLocation(program, "turn"), clock = gl.getUniformLocation(program, "time");
+  let mesh = new Float32Array(34e5), idx = 0, random = rng(121724), R = (a, b) => mix(a, b, random()), cs = 1, sn = 0;
+  function point(x, y, z, r, g, b, k) {
+    mesh[idx++] = x * cs + z * sn;
+    mesh[idx++] = y;
+    mesh[idx++] = z * cs - x * sn;
+    mesh[idx++] = r * k;
+    mesh[idx++] = g * k;
+    mesh[idx++] = b * k;
+  }
+  function blade(x, y, z, dx, dy, dz, width, r, g, b) {
+    let a = R(0, T), u = width * cos(a), v = width * sin(a);
+    point(x - u, y - v, z - v * 0.6, r, g, b, 0.36);
+    point(x + u, y + v, z + v * 0.6, r, g, b, 0.66);
+    point(x + dx, y + dy, z + dz, r, g, b, 1.32);
+  }
+  for (let tier = 0; tier < 18; tier++) {
+    let height = 0.057 + tier * 0.0548, num = Math.floor(7 + height * 22);
+    for (let j = 0; j < num; j++) {
+      let branch = function(p) {
+        return [p * side * len, base - drop * (1 - p * p * 0.77) + 0.015 * scale * sin(PI * p), len * p];
+      };
+      let theta = T * (j + R(-0.18, 0.18)) / num + tier * 2.4;
+      cs = cos(theta);
+      sn = sin(theta);
+      let len = radius(height) * R(0.93, 1.118), drop = (0.035 + 0.123 * height) * R(0.7, 1.18), base = height + R(-0.015, 0.015), side = R(-0.17, 0.17), light = R(0.66, 1.17), scale = 0.34 + height * 0.8;
+      let start = branch(0.06), end = branch(1);
+      blade(...start, end[0] - start[0], end[1] - start[1], end[2] - start[2], 0.018 * scale, 0.046, 0.16, 0.106);
+      for (let l = 0; l < 18; l++) {
+        let p = 0.22 + l * 0.043, sign = l % 2 ? 1 : -1, [x, y, z] = branch(p), d = scale * (1.39 - p) * R(0.046, 0.111);
+        let X = d * sign, Y = d * R(-0.56, 0.48), Z = d * R(0.46, 1.45);
+        let lit = light * R(0.64, 1.15) * p, ice = R(0, 1) < 0.075 && p > 0.55;
+        blade(x, y, z, X, Y, Z, 0.012 * scale, 0.06 * lit, 0.29 * lit, 0.2 * lit);
+        for (let n = 0; n < 22; n++) {
+          let q = n / 22, a = n * 2.4, k = R(0.018, 0.047) * scale * (1.15 - q * 0.42), br = lit * R(0.68, 1.47) * (0.62 + q * 0.57), frost = ice && q > 0.64 ? 0.25 : 0;
+          blade(x + X * q, y + Y * q, z + Z * q, k * (sign * 0.45 + sin(a)), k * (cos(a) - 0.31), k * (0.72 - 0.41 * cos(a)), scale * R(125e-5, 31e-4), br * 0.112 + frost, br * 0.423 + frost, br * 0.323 + frost * 1.4);
+        }
+      }
+    }
+  }
+  if (idx > mesh.length) throw Error("pine mesh capacity");
+  let buffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  gl.bufferData(gl.ARRAY_BUFFER, mesh.subarray(0, idx), gl.STATIC_DRAW);
+  mesh = null;
+  for (let i = 0; i < 2; i++) {
+    gl.enableVertexAttribArray(i);
+    gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 24, 12 * i);
+  }
+  gl.enable(gl.DEPTH_TEST);
+  let lost = false;
+  target.addEventListener("webglcontextlost", () => lost = true);
+  return function(g, L) {
+    if (lost || gl.isContextLost()) return false;
+    let s = clamp(Math.ceil(U * ratio * 1.47), 512, 1600);
+    if (target.width !== s) {
+      target.width = target.height = s;
+      gl.viewport(0, 0, s, s);
+    }
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.uniform2f(turn, cos(angle), sin(angle));
+    gl.uniform1f(clock, t);
+    gl.drawArrays(gl.TRIANGLES, 0, idx / 6);
+    paint(g, target, cx, cy + U * 0.5, L * 2 / 1.66);
+    return true;
+  };
+}
+let pine3D = null;
+try {
+  pine3D = evergreen();
+} catch (err) {
+  console.warn("使用兼容树冠", err);
+}
+function pearls(g, L) {
+  g.save();
+  g.lineWidth = max(0.6, L * 11e-4);
+  for (let j = 0; j < 4; j++) {
+    let y = 0.27 + j * 0.179, arcs = 5 + j, steps = arcs * 10;
+    g.strokeStyle = "#eabe716e";
+    g.beginPath();
+    for (let k = 0; k <= steps; k++) {
+      let a = PI * (k / steps - 0.5), f = (a - angle) * arcs + 1.7 * j;
+      let h2 = y + 0.039 * cos(f), b = proj(a, h2, radius(h2) * 1.094);
+      if (!k) g.moveTo(b.x, b.y);
+      else g.lineTo(b.x, b.y);
+    }
+    g.stroke();
+    for (let i = 0; i < steps * 2; i++) {
+      let a = i * PI / steps + angle, f = (a - angle) * arcs + 1.7 * j;
+      if (cos(a) < 0) continue;
+      let h2 = y + 0.039 * cos(f), b = proj(a, h2, radius(h2) * 1.094);
+      paint(g, bulbs[0], b.x, b.y, L * b.k * (i % 5 ? 63e-4 : 0.011));
+      if (i % 15 === 0) {
+        g.globalAlpha = 0.68 + 0.32 * cos(i + t * 3);
+        paint(g, flare, b.x, b.y, L * 0.074);
+        g.globalAlpha = 1;
+      }
+    }
+  }
+  g.restore();
+}
+let sky = false, travel = 0, skyAngle = 0, nebula = null, skyKey = "", starPoint = null;
+const starButton = $("starHit");
+function switchWorld() {
+  if (view || loading) return;
+  sky = !sky;
+  drag = hover = null;
+  $("ui").classList.toggle("space", sky);
+  $("switchTxt").textContent = sky ? "返回圣诞树" : "照片星海";
+  $("back").textContent = sky ? "放回星海" : "挂回树上";
+  $("close").title = $("back").textContent;
+  $("close").setAttribute("aria-label", $("back").textContent);
+  if (sky) {
+    starButton.blur();
+    skyAngle = 0;
+  }
+  let p = sky ? proj(0, -0.023, 0) : { x: w * 0.5, y: h * 0.49 };
+  sparks(p.x, p.y, 100);
+  [523, 784, 987, 1319, 1568].forEach((n, i) => beep(n, sky ? i * 0.085 : (4 - i) * 0.085, 0.04));
+  hold = t + 1.65;
+}
+starButton.onclick = $("skyMode").onclick = switchWorld;
+function placeStar() {
+  let b = proj(0, -0.023, 0), s = max(38, U * zoom * 0.13);
+  Object.assign(starButton.style, { left: cx + "px", top: b.y + "px", width: s + "px", height: s + "px" });
+  starButton.hidden = travel > 0 || b.y < 0;
+}
+function skyMap() {
+  let random = rng(883), r = (a, b) => mix(a, b, random());
+  let image = canvas(C.width, C.height), g = image.getContext("2d");
+  g.scale(ratio, ratio);
+  g.fillStyle = grad(g, 0, 0, w, h, "#020619", "#0c1535", "#030b1f");
+  g.fillRect(0, 0, w, h);
+  g.globalCompositeOperation = "lighter";
+  halo(g, w * 0.19, h * 0.62, h * 0.64, "#135c93", 0.6);
+  halo(g, w * 0.87, h * 0.28, h * 0.73, "#59277f", 0.54);
+  for (let i = 0; i < 3800; i++) {
+    let x = r(0, w), y = r(0, h);
+    g.globalAlpha = r(0.17, 0.87);
+    dot(g, x, y, r(0.16, 1.05), "#eeefff");
+    if (i % 53 === 0) paint(g, flare, x, y, r(10, 62));
+  }
+  g.translate(w * 0.5, h * 0.49);
+  g.scale(w * 0.49, h * (mobile ? 0.36 : 0.435));
+  for (let i = 0; i < 9700; i++) {
+    let radial = pow(random(), 0.85) * 1.46, q = radial * 4.8 + PI * (i % 2) + r(-1, 1) * r(0.08, 0.67), x = cos(q) * radial, y = sin(q) * radial;
+    g.globalAlpha = r(0.055, 0.64);
+    if (i % 21 === 0) halo(g, x, y, r(0.08, 0.36), i % 3 ? "#225edf" : "#7b38a4", 0.13);
+    else dot(g, x, y, r(67e-5, 24e-4), i % 4 ? "#91b8ff" : "#ffe1ab", 14e-4);
+  }
+  return image;
+}
+function orbits() {
+  let rings = list.length < 7 ? 1 : list.length < 17 ? 2 : 3, X = w * 0.5, Y = h * 0.49, rx = w * (mobile ? 0.413 : 0.393), ry = h * (mobile ? 0.273 : 0.318), band = min(rx, ry), n = list.length, slots = [];
+  let id = 0;
+  for (let i = 0; i < rings; i++) {
+    let count = Math.round(n * ((i + 1) * (i + 3)) / (rings * (rings + 2))) - id;
+    let radius2 = rings === 1 ? n <= 2 ? 0.6 : 0.76 : 0.39 + 0.61 * i / (rings - 1);
+    let size = min(band * (rings === 3 ? 0.345 : rings === 2 ? 0.5 : 0.75), band * radius2 * T / count * 0.935, mobile ? w * 0.25 : h * 0.245);
+    for (let j = 0; j < count; j++) {
+      let a = (j + 0.37 * i) * T / count + skyAngle * (i % 2 ? -1 : 1) + 0.28, d = 1 + 0.019 * sin(id * 27 + t * 0.75);
+      let o = list[id++], z = sin(a + i);
+      slots.push({ x: X + rx * radius2 * cos(a) * d, y: Y + ry * radius2 * sin(a) * d, z, size: size * (1 + 0.11 * z) * (o.opened ? 1.08 : 1) * (o === hover ? 1.19 : 1), o, rot: 0.082 * sin(a + t * 0.62), ring: i });
+    }
+  }
+  for (let a of slots) {
+    for (let b of slots) {
+      if (a === b) continue;
+      let clear = max(abs(a.x - b.x), abs(a.y - b.y));
+      a.size = min(a.size, clear * (a.o === hover ? 1.16 : 1.025));
+    }
+    a.size = min(a.size, 1.87 * min(w - a.x, a.x), max(28, (a.y - (mobile ? h * 0.155 : 85)) * 2), max(28, (h * (mobile ? 0.835 : 0.91) - a.y) * 2));
+  }
+  return slots;
+}
+function galaxy(g, s) {
+  let key = C.width + "x" + C.height;
+  if (!nebula || skyKey !== key) {
+    nebula = skyMap();
+    skyKey = key;
+  }
+  g.save();
+  g.globalAlpha = s;
+  g.drawImage(nebula, 0, 0, w, h);
+  g.restore();
+  let slots = orbits(), X = w * 0.5, Y = h * 0.49, R = min(w, h);
+  starPoint = { x: X, y: Y, r: max(20, R * 0.052) };
+  g.save();
+  g.globalCompositeOperation = "lighter";
+  g.globalAlpha = s;
+  for (let i = 0; i < 420; i++) {
+    let a = 3.87 * i + t * (0.046 + 0.012 * (i % 5)), r = 0.055 + 0.48 * (i * 37 % 421 / 421);
+    let x = X + cos(a) * w * r, y = Y + sin(a) * h * r * 0.83;
+    g.globalAlpha = s * (0.45 + 0.38 * sin(i + t * 1.4));
+    paint(g, i % 13 ? lamp : flare, x, y, R * (i % 13 ? 0.017 : 0.055));
+  }
+  g.globalAlpha = s;
+  for (let j = 0; j < 3; j++) {
+    let members = slots.filter((b) => b.ring === j);
+    if (members.length < 2) continue;
+    g.strokeStyle = "#ffdf924a";
+    g.lineWidth = 0.85;
+    g.beginPath();
+    for (let p of members) g.lineTo(p.x, p.y);
+    g.closePath();
+    g.stroke();
+    for (let i = 0; i < members.length; i++) {
+      let p = members[i], q = members[(i + 1) % members.length], u = (t * 0.22 + j * 0.27) % 1;
+      paint(g, flare, mix(p.x, q.x, u), mix(p.y, q.y, u), R * 0.032);
+    }
+  }
+  g.save();
+  g.translate(X, Y);
+  g.rotate(t * 0.21);
+  g.scale(1, 0.56);
+  for (let i = 0; i < 420; i++) {
+    let a = i * 2.3999 + sin(i * 77) * 0.071, r = R * (0.026 + i * 21e-5 + 4e-3 * sin(i * 8));
+    paint(g, i % 14 ? lamp : flare, cos(a) * r, sin(a) * r, R * (i % 14 ? 0.017 : 0.039));
+  }
+  g.restore();
+  paint(g, glow, X, Y, R * 0.41);
+  paint(g, flare, X, Y, R * (0.36 + 0.07 * cos(t * 2)));
+  g.globalCompositeOperation = "source-over";
+  paint(g, star, X, Y, R * 0.098);
+  g.restore();
+  return slots;
+}
+function scene() {
+  let q = ease(travel);
+  if (travel < 1) {
+    tree();
+    placeStar();
+  }
+  let slots = travel > 0 ? galaxy(ctx, q) : null;
+  if (travel > 0 && travel < 1) {
+    let g = ctx;
+    g.save();
+    g.globalCompositeOperation = "lighter";
+    for (let i = 0; i < 520; i++) {
+      let a = i * 2.3999, b = proj(a + angle, i % 100 / 100, radius(i % 100 / 100)), u = ease(clamp((travel - i % 11 * 0.018) * 1.25)), r = u * (0.12 + 0.42 * (i % 73) / 73);
+      g.globalAlpha = sin(u * PI) * 0.83;
+      let x = mix(b.x, w * 0.5, u) + r * w * cos(a + u * 2.9), y = mix(b.y, h * 0.49, u) + r * h * sin(a + u * 2.9);
+      paint(g, i % 9 ? lamp : flare, x, y, U * (i % 9 ? 0.041 : 0.099));
+    }
+    g.restore();
+  }
+  drawGifts(ctx, U * zoom, slots, q);
+}
+function atSun(x, y) {
+  return sky && starPoint && Math.hypot(x - starPoint.x, y - starPoint.y) < starPoint.r;
+}
+function moving() {
+  return sky ? travel < 1 : travel > 0;
+}
+function ribbonTrail(g, k, f, n) {
+  g.save();
+  g.scale(k, 1);
+  let dist = f * (n === 4 ? 128 : 108);
+  g.globalAlpha *= sin(f * PI);
+  for (let j = 1; j <= 36; j++) {
+    let u = (j - 1) / 36, v = j / 36;
+    let point = (a) => [a * dist, -20 + sin(a * 8 - f * 6.8) * 23 * a - a * 21 + 32 * a * a];
+    g.beginPath();
+    g.moveTo(...point(u));
+    g.lineTo(...point(v));
+    g.strokeStyle = metal(g, n === 4 ? red : gold, dist * (u - 0.055), dist * (u + 0.07));
+    g.lineCap = "round";
+    g.lineWidth = 1 + 4 * abs(cos(v * 6 - f * 4));
+    g.stroke();
+    if (j % 4 === 0) {
+      let [x, y] = point(v);
+      paint(g, flare, x, y, 6 + 12 * v);
+    }
+  }
+  g.restore();
+}
+function boxAnim(g, v, d, x, y, size) {
+  let n = v.o.n, W = ease((d - 0.35) / 0.42), f = ease((d - 0.78) / 0.76), high = sin(PI * W), pulse = sin(f * PI), { base, lid } = presents[n];
+  if (!v.chimed && d > 0.49) {
+    v.chimed = true;
+    beep([659, 784, 1046, 1318, 880, 588, 739, 987][n], 0, 0.064);
+  }
+  g.save();
+  g.translate(x, y);
+  g.scale(size / 100, size / 100);
+  g.globalAlpha = 1 - ease((d - 1.09) / 0.52);
+  g.save();
+  g.globalCompositeOperation = "lighter";
+  paint(g, glow, 0, 0, 157 + 53 * W);
+  g.rotate(-d * 0.53);
+  g.globalAlpha *= W;
+  for (let i = 0; i < 24; i++) {
+    g.rotate(T / 24);
+    let r = 55 + f * 33 + 2 * sin(t * 4 + i);
+    g.strokeStyle = "#ffde887d";
+    g.lineWidth = 0.21;
+    g.beginPath();
+    g.arc(0, 0, r, 0.025, 0.237);
+    g.stroke();
+    if (i % 3 === 0) jewel(g, r, 0, 2.13);
+    else dot(g, r, 0, 0.4, "#ffffe6");
+  }
+  g.restore();
+  g.rotate(0.08 * sin(d * 15) * high);
+  g.scale(1 + 0.086 * high - 0.07 * pulse, 1 - 0.108 * high + 0.09 * pulse);
+  if (n === 2) {
+    g.save();
+    g.translate(0, -24);
+    g.rotate(0.58 * sin(18 * (d - 0.43)) * W);
+    g.translate(0, 24);
+    paint(g, base, 0, -95 * f, 100);
+    paint(g, lid, 0, -95 * f, 100);
+    g.restore();
+    for (let i = 0; i < 3; i++) {
+      let p = clamp((d - 0.54 - i * 0.14) / 0.61);
+      if (!p) continue;
+      g.save();
+      g.globalAlpha *= 1 - p;
+      g.strokeStyle = "#fff6b5";
+      g.lineWidth = 0.95;
+      g.beginPath();
+      g.ellipse(0, 19 + p * 22, p * 97, p * 22, 0, 0, T);
+      g.stroke();
+      for (let j = 0; j < 8; j++) paint(g, flare, p * 97 * cos(j * PI / 4), 19 + p * 22 + p * 22 * sin(j * PI / 4), 12);
+      g.restore();
+    }
+  } else if (n === 3) {
+    paint(g, lid, 0, 78 * f, 100);
+    g.save();
+    g.globalAlpha *= 1 - f;
+    paint(g, base, 0, -f * 35, 100 * (1 + f * 0.67));
+    g.restore();
+    for (let i = 0; i < 65; i++) {
+      let a = i * 2.4 + d * 3, r = (0.4 + 0.6 * abs(sin(i * 38))) * (W * 29 + 85 * f);
+      let X = cos(a) * r, Y = sin(a) * r - f * 27;
+      dot(g, X, Y, 0.25 + 0.65 * (i % 3) / 2, "#fff");
+      if (i % 6 === 0) paint(g, flare, X, Y, 11 + f * 19);
+    }
+  } else if (n === 4) {
+    for (let k of [-1, 1]) {
+      g.save();
+      g.translate(k * f * 83, 10 * f);
+      g.rotate(k * (high * 0.32 + f * 2));
+      g.beginPath();
+      g.rect(k === 1 ? 0 : -60, -55, 60, 110);
+      g.clip();
+      paint(g, base, 0, 0, 100);
+      g.restore();
+      ribbonTrail(g, k, f, 4);
+    }
+    g.rotate(f * T + W * 0.37);
+    paint(g, lid, 0, 0, 100 * (1 - f));
+  } else if (n === 5 || n === 1) {
+    let lift = ease((d - 0.62) / 0.65);
+    g.save();
+    g.translate(0, 79 * f);
+    if (n === 5) {
+      g.save();
+      g.translate(0, -21);
+      g.scale(1, 1 - 2 * W);
+      paint(g, lid, 0, 21, 100);
+      g.restore();
+    }
+    if (lift > 0) {
+      let ww = n === 5 ? 64 : 32;
+      g.save();
+      g.translate(n === 5 ? 0 : -6, -58 * lift);
+      g.rotate(-0.18 * lift);
+      g.fillStyle = "#fff5dc";
+      g.fillRect(-ww / 2, -18, ww, 42);
+      g.strokeStyle = "#c19a55";
+      g.lineWidth = 0.6;
+      g.strokeRect(-ww / 2 + 2, -16, ww - 4, 38);
+      jewel(g, 0, 3, 10);
+      g.restore();
+    }
+    paint(g, base, 0, 0, 100);
+    if (n === 1) paint(g, lid, 0, 0, 100);
+    g.restore();
+    if (n === 1) for (let i = 0; i < 14; i++) {
+      let u = clamp((d - 0.65 - i * 0.017) / 0.65);
+      if (u > 0) jewel(g, -5 + u * 64 * cos(i * 4), -18 - u * 95 + u * u * 46, 2.6 * sin(PI * u));
+    }
+  } else {
+    let direction = n === 6 ? -1 : 1;
+    g.save();
+    g.translate(0, f * 70);
+    paint(g, base, 0, 0, 100);
+    g.fillStyle = "#491626";
+    g.beginPath();
+    g.ellipse(0, -10, 30, 5 * f, 0, 0, T);
+    g.fill();
+    if (f > 0) {
+      g.save();
+      g.globalCompositeOperation = "lighter";
+      g.globalAlpha *= pulse;
+      for (let i = -5; i <= 5; i++) {
+        let p = i * 14, q = -60 - 28 * cos(i);
+        path(g, "M-15 -10L" + p + " " + q + "L14 -10Z", grad(g, 0, -9, 0, q, "#ffec8ca6", "#f9c94500"));
+      }
+      g.restore();
+    }
+    g.restore();
+    g.save();
+    g.translate(f * 58 * direction, -f * 77 - 4 * high);
+    g.rotate(direction * (f * 1.65 + 0.06 * sin(32 * d) * W));
+    paint(g, lid, 0, 0, 100);
+    g.restore();
+    for (let k of [-1, 1]) ribbonTrail(g, k, ease((d - 0.53) / 0.87), n);
+  }
+  g.restore();
 }
 const original = "<!DOCTYPE html>\n" + document.documentElement.outerHTML, pack = JSON.parse($("payload").textContent), defaultText = "愿所有美好，都在今夜闪闪发光";
 $("words").textContent = pack.note || defaultText;
 const icons = {
+  skyMode: "M12 1l2.6 8.3L23 12l-8.4 2.7L12 23l-2.6-8.3L1 12l8.4-2.7z M3 4h4 M5 2v4 M17 20h4 M19 18v4",
   pics: "M3 5h18v14H3z M3 16l5-5 5 5 3-3 5 5 M16 9a1.3 1.3 0 1 1-2.6 0 1.3 1.3 0 1 1 2.6 0",
   folder: "M2 19V5h7l2 3h11v11z M2 10h20",
   sound: "M9 18V5l11-2v13 M9 18a3 2.5 0 1 0-6 0 3 2.5 0 1 0 6 0 M20 16a3 2.5 0 1 0-6 0 3 2.5 0 1 0 6 0 M3 3l18 18",
@@ -1135,15 +1753,26 @@ function install(data, isDemo) {
   refresh();
 }
 install(pack.images || Array.from({ length: 20 }, (_, i) => i + 1), !pack.images);
-function drawGifts(g, L) {
+function drawGifts(g, L, slots, q) {
   spots = [];
   for (let o of list) {
     let a = o.a + angle, b = proj(a, o.y, o.r);
-    if (b.z < -0.13 * o.r) continue;
+    if (!q && b.z < -0.13 * o.r) continue;
     let s = ease((t - enter - o.seq * 0.011) / 0.76);
     let size = L * o.sc * min(1.17, b.k) * (0.84 + 0.16 * cos(a)) * (o === hover ? 1.13 : 1) * (o.opened ? 1.12 : 1);
     let x = mix(w * (0.5 + 0.58 * cos(o.seq * 27)), b.x, s), y = mix(h * (0.5 + 0.62 * sin(o.seq * 27)), b.y, s);
-    spots.push({ o, x, y, z: b.z, size, alpha: ease((cos(a) + 0.13) / 0.28), rot: 0.095 * sin(o.seq * 11 + t * 1.4) + 0.07 * sin(a) + T * (1 - s), s });
+    let pt = slots?.[o.seq - 1];
+    let wave = sin(q * PI);
+    spots.push({
+      o,
+      x: mix(x, pt?.x ?? x, q) + wave * L * 0.1 * cos(o.i * 17 + q * PI),
+      y: mix(y, pt?.y ?? y, q) - wave * L * 0.16 * sin(o.i * 13 + q * PI),
+      z: mix(b.z, pt?.z || 0, q),
+      size: mix(size, pt?.size || size, q),
+      alpha: mix(ease((cos(a) + 0.13) / 0.28), 1, q),
+      rot: mix(0.095 * sin(o.seq * 11 + t * 1.4) + 0.07 * sin(a) + T * (1 - s), pt?.rot || 0, q) + wave * 0.54 * sin(o.seq * 17),
+      s
+    });
   }
   spots.sort((a, b) => a.z - b.z);
   for (let spot of spots) {
@@ -1156,15 +1785,17 @@ function drawGifts(g, L) {
     g.translate(x, y);
     g.rotate(rot);
     g.globalAlpha = s * spot.alpha;
-    g.strokeStyle = "#ffe2a6";
-    g.lineWidth = 1;
-    g.beginPath();
-    g.moveTo(0, -size * 0.67);
-    g.lineTo(0, -size * 0.27);
-    g.stroke();
+    if (q < 0.5) {
+      g.strokeStyle = "#ffe2a6";
+      g.lineWidth = 1;
+      g.beginPath();
+      g.moveTo(0, -size * 0.67);
+      g.lineTo(0, -size * 0.27);
+      g.stroke();
+    }
     let hot = hover === o;
     paint(g, glow, 0, 0, size * (hot ? 2.5 : 1.55));
-    paint(g, lamp, 0, -size * 0.68, size * 0.24);
+    if (q < 0.5) paint(g, lamp, 0, -size * 0.68, size * 0.24);
     g.shadowBlur = 9;
     g.shadowColor = "#000d";
     g.shadowOffsetY = 5;
@@ -1210,16 +1841,16 @@ function particles(g) {
   g.globalCompositeOperation = "source-over";
 }
 function hit(x, y) {
-  return [...spots].reverse().find((p) => Math.hypot(p.x - x, p.y - y) < max(18, p.size * 0.46));
+  return [...spots].reverse().find((p) => p.alpha > 0.2 && Math.hypot(p.x - x, p.y - y) < max(18, p.size * 0.46));
 }
 function pointer(e) {
   let p = hit(e.clientX, e.clientY);
   hover = p?.o;
-  C.style.cursor = hover ? "pointer" : "grab";
+  C.style.cursor = hover || atSun(e.clientX, e.clientY) ? "pointer" : "grab";
 }
 C.onpointerdown = (e) => {
-  if (view || loading) return;
-  drag = { id: e.pointerId, x: e.clientX, y: e.clientY, a: angle };
+  if (view || loading || moving()) return;
+  drag = { id: e.pointerId, x: e.clientX, y: e.clientY, a: sky ? skyAngle : angle };
   C.setPointerCapture(e.pointerId);
   C.style.cursor = "grabbing";
   hold = t + 3;
@@ -1227,7 +1858,8 @@ C.onpointerdown = (e) => {
 C.onpointermove = (e) => {
   if (view) return;
   if (drag && drag.id === e.pointerId) {
-    angle = drag.a + (e.clientX - drag.x) * 5 / U;
+    if (sky) skyAngle = drag.a + (e.clientX - drag.x) * 5 / U;
+    else angle = drag.a + (e.clientX - drag.x) * 5 / U;
     hold = t + 3;
     hover = null;
   } else pointer(e);
@@ -1244,17 +1876,23 @@ C.onpointerup = (e) => {
   if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 7) {
     let p = hit(e.clientX, e.clientY);
     if (p) unwrap(p.o, p);
+    else if (atSun(e.clientX, e.clientY)) switchWorld();
   }
   drag = null;
 };
 C.onwheel = (e) => {
   if (view) return;
   e.preventDefault();
+  if (sky) {
+    skyAngle += e.deltaY * 1e-3;
+    hold = t + 2;
+    return;
+  }
   targetZoom = clamp(targetZoom * Math.exp(-e.deltaY * 72e-5), 0.7, 1.55);
   refresh();
 };
 function next() {
-  if (loading || view) return;
+  if (loading || view || moving()) return;
   let all = opened === items.length, slot = [...spots].reverse().find((p) => !p.o.opened);
   let o = all ? items[0] : slot?.o || items.find((o2) => !o2.opened);
   unwrap(o, all ? null : slot);
@@ -1271,14 +1909,14 @@ async function unwrap(o, p) {
   if (view || !o || loading) return;
   $("toast").hidden = true;
   hover = drag = null;
-  if (!list.includes(o) || !p && cos(o.a + angle) < 0.12) {
+  if (!list.includes(o) || !sky && !p && cos(o.a + angle) < 0.12) {
     page = Math.floor(o.i / 36);
     list = layout();
     angle = -o.a;
     enter = -10;
   }
   let b = proj(o.a + angle, o.y, o.r);
-  p = p || { x: b.x, y: b.y, size: U * o.sc, rot: 0 };
+  p = p || (sky ? orbits().find((z) => z.o === o) : null) || { x: b.x, y: b.y, size: U * o.sc, rot: 0 };
   let v = view = { o, p, start: t, img: null, old: o.opened, end: p };
   document.body.classList.add("show");
   $("ui").inert = true;
@@ -1324,75 +1962,6 @@ $("another").onclick = () => {
   if (opened === items.length) unwrap(items[(i + 1) % items.length]);
   else next();
 };
-function boxAnim(g, v, d, x, y, size) {
-  let n = v.o.n, f = ease((d - 0.48) / 0.52), a = ease((d - 0.22) / 0.19) * (1 - f), lift = f * size;
-  g.save();
-  g.translate(x + sin(d * 55) * a * 6, y - 18 * sin(f * PI));
-  g.rotate(0.09 * a * sin(d * 52));
-  g.globalAlpha = 1 - ease((f - 0.44) * 1.8);
-  if (n === 2) {
-    g.rotate(0.53 * sin(d * 26) * a);
-    for (let j = 0; j < 3; j++) {
-      let r = (d * 2 + j / 3) % 1;
-      g.strokeStyle = "rgba(255,221,130," + (1 - r) * 0.82 + ")";
-      g.lineWidth = size * 0.012 * (1 - r);
-      g.beginPath();
-      g.arc(0, 0, size * (0.31 + r * 0.58), 0, T);
-      g.stroke();
-    }
-  }
-  if (n === 3) {
-    for (let j = 0; j < 32; j++) {
-      let b = j * 9 + t * 6;
-      dot(g, size * 0.46 * sin(b), size * 0.46 * cos(b * 3), size * 0.013, "#ffffed");
-    }
-  }
-  if (n === 1 || n === 5) {
-    g.save();
-    g.translate(0, -lift * 0.92);
-    g.rotate(f * 0.52);
-    let q = size * (0.24 + 0.23 * f);
-    g.fillStyle = "#fff1cd";
-    g.fillRect(-q / 2, 0, q, q * 0.68);
-    jewel(g, 0, q * 0.35, q * 0.23);
-    g.restore();
-  }
-  if ([0, 6, 7].includes(n) && f > 0) {
-    for (let j of [-1, 1]) {
-      g.save();
-      g.scale(j, 1);
-      g.scale(size / 100, size / 100);
-      g.strokeStyle = metal(g);
-      g.lineWidth = 3;
-      g.beginPath();
-      g.moveTo(0, -20);
-      g.bezierCurveTo(70 * f, -90 * f, 20 * f, 50 * f, 120 * f, -52 * f);
-      g.stroke();
-      g.restore();
-    }
-  }
-  let { base, lid } = presents[n];
-  if (n === 4 || n === 3) {
-    for (let k of [-1, 1]) {
-      g.save();
-      g.translate(k * lift * 0.76, lift * 0.19);
-      g.rotate(k * f * 1.39);
-      g.beginPath();
-      g.rect(k === 1 ? 0 : -size, -size, size, size * 2);
-      g.clip();
-      paint(g, n === 4 ? base : lid, 0, 0, size);
-      g.restore();
-    }
-    g.rotate(f * T);
-    paint(g, n === 4 ? lid : base, 0, -lift * 0.6, size * (1 - f * 0.66));
-  } else {
-    paint(g, base, 0, lift * 0.65, size);
-    g.translate((n === 1 ? -0.37 : 0.3) * lift, -lift * 0.9);
-    g.rotate(-f * 1.45);
-    paint(g, lid, 0, 0, size);
-  }
-  g.restore();
-}
 // Fly to center, unwrap, frame the photo and return it to its branch.
 function reveal(g) {
   let v = view;
@@ -1405,15 +1974,15 @@ function reveal(g) {
     return;
   }
   let F = mix(0, 1, ease(d / 0.43)), x = mix(p.x, w * 0.5, F), y = mix(p.y, h * 0.48, F) - sin(F * PI) * U * 0.13, size = mix(p.size, min(w * 0.58, h * 0.35), F);
-  if (!v.old && d < 1.05) boxAnim(g, v, d, x, y, size);
-  if (!v.old && !v.flash && d > 0.58) {
+  if (!v.old && d < 1.61) boxAnim(g, v, d, x, y, size);
+  if (!v.old && !v.flash && d > 1.05) {
     v.flash = true;
     sparks(w * 0.5, h * 0.48, 136);
     [659, 988, 1318].forEach((f, i) => beep(f, i * 0.095));
   }
-  let progress = v.old ? ease(d / 0.45) : ease((d - 0.6) / 0.65);
-  if (!v.old && d > 0.52 && d < 1.27) {
-    let k = sin((d - 0.52) * PI / 0.75);
+  let progress = v.old ? ease(d / 0.45) : ease((d - 1.06) / 0.77);
+  if (!v.old && d > 0.99 && d < 1.8) {
+    let k = sin((d - 0.99) * PI / 0.81);
     g.globalCompositeOperation = "lighter";
     paint(g, glow, x, y, h * 1.35 * k);
     paint(g, flare, x, y, h * k);
@@ -1463,12 +2032,12 @@ function reveal(g) {
     jewel(g, X, Y, border * 1.25);
     paint(g, flare, X, Y, (5 + sin(t * 3 + k + q) * 3) * border);
   }
-  if (d < 2.5) {
+  if (d < 3.15) {
     g.save();
     g.beginPath();
     g.rect(-W / 2, -H / 2, W, H);
     g.clip();
-    let l = W * ((d - (v.old ? 0.4 : 1.2)) * 1.55 - 1);
+    let l = W * ((d - (v.old ? 0.4 : 1.74)) * 1.55 - 1);
     g.fillStyle = grad(g, l, -H * 0.25, l + W * 0.34, H * 0.13, "#ffffff00", "#fffff23a", "#ffffff00");
     g.fillRect(-W / 2, -H / 2, W, H);
     g.restore();
@@ -1549,6 +2118,7 @@ async function importFiles(files) {
     msg("图片无法读取，请尝试 JPG、PNG 或 WebP");
     return;
   }
+  if (sky) switchWorld();
   install(data, false);
   msg("已挂上 " + data.length + " 份礼物" + (arr.length > data.length ? "，跳过 " + (arr.length - data.length) + " 张无法读取的图片" : "") + (data.length > 36 ? "，分成 " + Math.ceil(data.length / 36) + " 棵树" : "") + "。保存礼物可留住照片。", 4700);
 }
@@ -1578,8 +2148,11 @@ onkeydown = (e) => {
     if (e.key === "ArrowRight" && view.ready) $("another").click();
     return;
   }
+  if (e.key === "Escape" && sky) switchWorld();
+  if (e.key.toLowerCase() === "s") switchWorld();
   if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-    angle += e.key === "ArrowLeft" ? -0.35 : 0.35;
+    if (sky) skyAngle += e.key === "ArrowLeft" ? -0.22 : 0.22;
+    else angle += e.key === "ArrowLeft" ? -0.35 : 0.35;
     hold = t + 3;
   }
   if (e.key === " " && document.activeElement.tagName !== "BUTTON") {
@@ -1594,8 +2167,10 @@ function tick(now) {
   last = now;
   t += dt;
   if (!view || view.out) {
+    travel = clamp(travel + (sky ? 1 : -1) * dt / 0.98);
     if (!view && auto && !drag && t > hold && !hover && !$("panel").open) {
-      if (list.length <= 4) {
+      if (sky) skyAngle += dt * 0.045;
+      else if (list.length <= 4) {
         angle = Math.atan2(sin(angle), cos(angle));
         if (abs(angle) > 0.72) drift = angle > 0 ? -1 : 1;
         angle += dt * 0.16 * drift;

@@ -1,0 +1,13 @@
+*.html
+!index.html
+*.png
+*.jpg
+!preview.jpg
+*.jpeg
+*.webp
+*.heic
+*.avif
+*.gif
+*.zip
+.DS_Store
+Thumbs.db
